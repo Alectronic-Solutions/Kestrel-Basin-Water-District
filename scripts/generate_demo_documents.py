@@ -94,7 +94,7 @@ def build(path, title, subject, rows, intro):
         ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 7),
         ("RIGHTPADDING", (0, 0), (-1, -1), 7), ("TOPPADDING", (0, 0), (-1, -1), 7), ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
     ]))
-    story.extend([table, Paragraph("Need an alternate format?", s["heading"]), Paragraph("Call Customer Services at (555) 010-0140 or contact accessibility@kestrelbasin.example. Please identify the document title and your preferred format.", s["body"])])
+    story.extend([table, Paragraph("Need an alternate format?", s["heading"]), Paragraph("Call Customer Services at (559) 555-0140 or contact accessibility@kestrelbasin.example. Please identify the document title and your preferred format.", s["body"])])
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 def create_forms():

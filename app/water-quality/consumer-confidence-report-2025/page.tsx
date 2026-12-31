@@ -23,7 +23,7 @@ export default function ConsumerConfidenceReportPage() {
         { label: '2025 Consumer Confidence Report' },
       ]} />
       <article className="prose shell py-8">
-        <p className="eyebrow m-0"><Localized en="Accessible HTML report" es="Informe HTML accesible" /></p>
+        
         <h1 className="mb-2 mt-1 text-4xl text-[#123b5d]"><Localized en="2025 Consumer Confidence Report" es="Informe de Confianza del Consumidor 2025" /></h1>
         <div className="border-l-4 border-[#8f1d21] bg-[#fff4f4] p-4 text-sm">
           <strong><Localized en="Fictional demonstration:" es="Demostración ficticia:" /></strong>{' '}

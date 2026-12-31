@@ -47,7 +47,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
     <div className="shell grid gap-7 py-7 lg:grid-cols-[230px_minmax(0,1fr)_260px]">
       <SectionNav title="Services" links={[{ label: 'Service directory', href: '/services' }, { label: 'Pay your bill', href: '/services/pay-your-bill', current: service.slug === 'pay-your-bill' }, { label: 'Report a water problem', href: '/services/report-water-problem', current: service.slug === 'report-water-problem' }, { label: 'Conservation programs', href: '/services/conservation-rebate', current: service.slug === 'conservation-rebate' }, { label: 'New development', href: '/services/new-development', current: service.slug === 'new-development' }, { label: 'Public records', href: '/services/public-records-request', current: service.slug === 'public-records-request' }]} />
       <article className="prose">
-        <p className="eyebrow m-0"><Localized en={service.category.en} es={service.category.es} /></p>
+        
         <h1 className="mb-3 mt-1 text-4xl text-[#123b5d]"><Localized en={service.name.en} es={service.name.es} /></h1>
         <p className="text-xl"><Localized en={service.summary.en} es={service.summary.es} /></p>
         <hr className="rule" />
@@ -86,7 +86,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <div className="space-y-4">
         <ContactCard division={service.division} phone={service.phone} />
         <aside aria-label="Related services" className="border border-slate-400 bg-[#f1f5f7] p-4 text-sm"><h2 className="mt-0 text-lg text-[#123b5d]"><Localized en="Related services" es="Servicios relacionados" /></h2><ul className="mb-0 pl-5">{relatedServices.map((related) => <li key={related.slug}><Link href={`/services/${related.slug}`}><Localized en={related.name.en} es={related.name.es} /></Link></li>)}</ul></aside>
-        <aside aria-label="Service help" className="border border-slate-400 bg-white p-4 text-sm"><h2 className="mt-0 text-lg text-[#123b5d]"><Localized en="Need help?" es="¿Necesita ayuda?" /></h2><p className="mb-0"><Localized en="Call during regular business hours:" es="Llame durante el horario regular de oficina:" /><br /><a href={`tel:${service.phone.replace(/[^\d+]/g, '')}`}>{service.phone}</a><br /><span className="text-xs"><Localized en="For an immediate water emergency, call the 24-hour line at (555) 010-0111." es="Para una emergencia de agua inmediata, llame a la línea de 24 horas al (555) 010-0111." /></span></p></aside>
+        <aside aria-label="Service help" className="border border-slate-400 bg-white p-4 text-sm"><h2 className="mt-0 text-lg text-[#123b5d]"><Localized en="Need help?" es="¿Necesita ayuda?" /></h2><p className="mb-0"><Localized en="Call during regular business hours:" es="Llame durante el horario regular de oficina:" /><br /><a href={`tel:${service.phone.replace(/[^\d+]/g, '')}`}>{service.phone}</a><br /><span className="text-xs"><Localized en="For an immediate water emergency, call the 24-hour line at (559) 555-0111." es="Para una emergencia de agua inmediata, llame a la línea de 24 horas al (559) 555-0111." /></span></p></aside>
       </div>
     </div>
   </main>;

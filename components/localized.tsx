@@ -19,7 +19,7 @@ export function LanguageToggle() {
     document.documentElement.dataset.locale = next;
     window.localStorage.setItem('kbwd-language', next);
   };
-  return <button type="button" onClick={toggle} className="underline underline-offset-2 hover:text-white" aria-label={locale === 'en' ? 'Cambiar idioma a español' : 'Switch language to English'}><Localized en="Español" es="English" /></button>;
+  return <button type="button" onClick={toggle} className="underline underline-offset-2 hover:text-white"><Localized en="Español" es="English" /></button>;
 }
 
 export function TextSizeControls() {

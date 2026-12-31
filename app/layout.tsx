@@ -5,8 +5,9 @@ import '@fontsource/public-sans/700.css';
 import './globals.css';
 import { SiteChrome } from '@/components/site-chrome';
 import { Footer } from '@/components/footer';
+import { DemoChat } from '@/components/DemoChat';
 import { BackToTop } from '@/components/back-to-top';
-import { publicAsset } from '@/lib/paths';
+import { publicAsset, publicBasePath } from '@/lib/paths';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const metadataBase = siteUrl ? new URL(siteUrl) : undefined;
@@ -26,5 +27,36 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><body><a className="skip-link" href="#main-content">Skip to main content</a><SiteChrome />{children}<Footer /><BackToTop /></body></html>;
+  return <html lang="en" suppressHydrationWarning><body><a className="skip-link" href="#main-content">Skip to main content</a><SiteChrome />{children}<Footer /><BackToTop /><DemoChat
+    site="kestrel-basin"
+    name="Kestrel Basin Water District"
+    note="AI assistant for a fictional water district. It can make mistakes. For a main break or no water, call the 24-hour line."
+    greeting="Hello. Ask about your bill, watering days, water quality or Board meetings, in English or Spanish."
+    starters={['Can I water my lawn today?', 'My bill doubled. What now?', '¿Cómo inicio el servicio de agua?']}
+    base={publicBasePath}
+    pages={{
+      '/services': 'the Services directory',
+      '/services/pay-your-bill': 'the Pay your bill page',
+      '/services/report-water-problem': 'the Report a problem page',
+      '/services/outdoor-water-use': 'the Watering rules page',
+      '/services/start-water-service': 'the Start service page',
+      '/services/leak-adjustment': 'the Leak adjustment page',
+      '/services/water-quality-records': 'the Water quality page',
+      '/estimator': 'the Bill estimator',
+      '/meetings': 'the Board meetings page',
+      '/forms': 'the Forms library',
+      '/contact': 'the Contact page',
+    }}
+    theme={{
+      '--chat-main': '#123b5d',
+      '--chat-on-main': '#ffffff',
+      '--chat-paper': '#ffffff',
+      '--chat-card': '#e7eff3',
+      '--chat-ink': '#1d2935',
+      '--chat-line': '#9baeb9',
+      '--chat-radius': '2px',
+      '--chat-font': "'Public Sans', Arial, sans-serif",
+      '--chat-head-font': "'Public Sans', Arial, sans-serif",
+    }}
+  /></body></html>;
 }
