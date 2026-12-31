@@ -1,17 +1,13 @@
-/* The District in one long 3D slice, uphill to downhill. --p runs 0 (reservoir) to 1 (your house). */
-.stage { --p: 0; --fit: 1; position: relative; overflow: hidden; contain: strict; background: linear-gradient(#cfe0e8, #eef4f6 70%); perspective: 2200px; }
-.world, .world div { transform-style: preserve-3d; }
-.world { position: absolute; left: 50%; top: var(--at, 53%); width: 0; height: 0;
-  transform: scale(var(--fit)) rotateX(56deg) rotateZ(22deg) translate3d(calc(-190px - var(--p) * 1560px), -170px, 0); }
-.world > * { position: absolute; }
-.world * { box-sizing: border-box; }
-.face { position: absolute; transform-origin: 0 0; }
-.wipe { position: absolute; inset: 0; overflow: hidden; transform-style: flat; }
-.wipe > div { position: absolute; inset: 0; overflow: hidden; transform-style: flat; transform: translateX(calc((var(--fill) - 1) * 100%)); }
-.wipe > div > svg { position: absolute; inset: 0; transform: translateX(calc((1 - var(--fill)) * 100%)); }
-.wipe { --fill: calc(0.1 + var(--p) * 0.87); }
+/* The District as one long model, uphill to downhill. --p runs 0 (reservoir) to 1 (your house). */
+.stage { --p: 0; --fit: 1; position: relative; overflow: hidden; contain: strict; background: linear-gradient(#cfe0e8, #eef4f6 70%); }
+.world { position: absolute; left: 50%; top: var(--at, 58%); width: 2100px; height: 1008px; transform-origin: 0 0; will-change: transform;
+  transform: scale(var(--fit)) translate3d(calc(-271px - var(--p) * 1446px), calc(-303px - var(--p) * 327px), 0); }
+.world img { display: block; width: 2100px; height: 1008px; max-width: none; }
+/* Water fills the pipe by moving a window across the full-pipe picture, so only transforms change. */
+.wipe { --fill: calc(0.015 + (0.1 + min(1, var(--p)) * 0.87) * 0.91); position: absolute; inset: 0; overflow: hidden; transform: translateX(calc((var(--fill) - 1) * 100%)); }
+.wipe > div { position: absolute; inset: 0; transform: translateX(calc((1 - var(--fill)) * 100%)); }
 .track { position: relative; height: 380svh; }
 .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .pin .stage { position: absolute; inset: 0; }
-@media (max-width: 767px) { .stage { --fit: 0.56; --at: 33%; } }
+@media (max-width: 767px) { .stage { --fit: 0.56; --at: 39%; } }
 @media (prefers-reduced-motion: reduce) { .track { height: auto; } .pin { position: relative; height: 44rem; } }

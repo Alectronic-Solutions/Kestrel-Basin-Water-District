@@ -11,4 +11,4 @@ bill estimator is educational only and must never be framed as an official bill.
 
 ## The water path
 
-`components/water-scene.tsx` draws the system in CSS 3D. The home page walks it on scroll (`WaterPath`); pages about water show one stretch (`<Breadcrumbs water={0..1}>`). Task pages for records, jobs and meetings stay plain on purpose.
+`components/water-scene.tsx` shows one long model of the system, rendered in Blender to `components/water-art` (dry pipe, plus a full pipe uncovered on top). The home page walks it on scroll (`WaterPath`); pages about water show one stretch (`<Breadcrumbs water={0..1}>`). Task pages for records, jobs and meetings stay plain on purpose.

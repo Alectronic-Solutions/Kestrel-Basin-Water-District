@@ -21,8 +21,8 @@ export default function HomePage() {
   const featured = standing.flatMap((slug) => notices.filter((notice) => notice.slug === slug));
   return <main id="main-content">
     <section className="relative isolate overflow-hidden bg-[#cfe6f0]">
-      <WaterScene className="!absolute inset-0 -z-10" style={{ '--p': 0.93, '--fit': 'var(--hero-fit)', '--at': 'var(--hero-at)' } as React.CSSProperties} />
-      <div className="shell grid min-h-[40rem] content-between gap-10 py-8 lg:min-h-[42rem] lg:grid-cols-[1.35fr_.65fr] lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:py-14">
+      <WaterScene className="!absolute inset-0 -z-10" style={{ '--p': 1.06, '--fit': 'var(--hero-fit)', '--at': 'var(--hero-at)' } as React.CSSProperties} />
+      <div className="shell grid min-h-[40rem] content-between gap-52 py-8 lg:gap-10 lg:min-h-[42rem] lg:grid-cols-[1.35fr_.65fr] lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:py-14">
         <div className="lg:col-span-2">
           <h1 className="m-0 max-w-[12ch] text-5xl font-extrabold leading-[.95] text-[#12394a] md:max-w-none md:text-6xl xl:text-[4.1rem]"><Localized en="Safe water for Arroyo Vale, every day" es="Agua segura para Arroyo Vale, todos los días" /></h1>
           <div className="mt-7 flex flex-wrap gap-3">

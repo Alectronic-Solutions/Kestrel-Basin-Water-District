@@ -58,9 +58,9 @@ export function WaterPath() {
   return <section aria-labelledby="path-heading">
     <div ref={track} className={css.track}>
       <div className={css.pin}>
-        <WaterScene />
+        <WaterScene lazy />
         <div className="shell relative flex h-full flex-col justify-between pb-6 pt-[4.5rem] lg:pb-10 lg:pt-24">
-          <h2 id="path-heading" className="m-0 max-w-[18ch] text-4xl leading-none text-[#12394a] md:text-5xl"><Localized en="Where your water comes from, and where your rates go" es="De dónde viene su agua y a dónde van sus tarifas" /></h2>
+          <h2 id="path-heading" className="m-0 max-w-[18ch] text-4xl leading-none text-[#12394a] lg:max-w-none"><Localized en="Where your water comes from, and where your rates go" es="De dónde viene su agua y a dónde van sus tarifas" /></h2>
           <div className="mb-2 max-w-[34rem] rounded-lg bg-white p-4 lg:mb-0 lg:p-6">
             <h3 className="m-0 text-2xl text-[#12394a]"><Localized en={now.name[0]} es={now.name[1]} /></h3>
             <p className="mb-0 mt-2 min-h-[7.8rem] sm:min-h-[5.6rem]"><Localized en={now.en} es={now.es} /></p>

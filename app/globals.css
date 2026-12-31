@@ -127,5 +127,6 @@ tbody tr:nth-child(even) { background: #eef6f9; }
   .site-name { font-size: 1.25rem !important; }
 }
 
-:root { --hero-fit: 1; --hero-at: 74%; }
-@media (max-width: 767px) { :root { --hero-fit: .62; --hero-at: 52%; } }
+:root { --hero-fit: 1; --hero-at: 82%; }
+@media (max-width: 767px) { :root { --hero-fit: .6; --hero-at: 52%; } }
+@media (min-width: 768px) and (max-width: 1023px) { :root { --hero-fit: .85; --hero-at: 60%; } }
