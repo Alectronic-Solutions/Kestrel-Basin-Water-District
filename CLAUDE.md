@@ -8,3 +8,7 @@ use semantic landmarks, and retain the static-export configuration.
 The experience should feel like an information-rich California special-district website,
 with prominent meeting, transparency, conservation, and customer-service paths. The
 bill estimator is educational only and must never be framed as an official bill.
+
+## The water path
+
+`components/water-scene.tsx` draws the system in CSS 3D. The home page walks it on scroll (`WaterPath`); pages about water show one stretch (`<Breadcrumbs water={0..1}>`). Task pages for records, jobs and meetings stay plain on purpose.

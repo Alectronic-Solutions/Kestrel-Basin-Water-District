@@ -11,6 +11,9 @@ import { Helpful } from '@/components/helpful';
 import { ServiceAreaExplorer } from '@/components/service-area-explorer';
 import { publicAsset } from '@/lib/paths';
 
+// Which part of the water path each water service is about. Records, jobs and meetings show none.
+const waterStop: Record<string, number> = { 'report-water-problem': 0.62, 'new-development': 0.62, 'water-quality-records': 0.2, 'start-water-service': 0.86, 'stop-water-service': 0.86, 'leak-adjustment': 0.86, 'outdoor-water-use': 0.86, 'backflow-test': 0.86 };
+
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
@@ -43,7 +46,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   });
 
   return <main id="main-content">
-    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: service.name.en }]} />
+    <Breadcrumbs water={waterStop[service.slug]} items={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: service.name.en }]} />
     <div className="shell grid gap-7 py-7 lg:grid-cols-[230px_minmax(0,1fr)_260px]">
       <SectionNav title="Services" links={[{ label: 'Service directory', href: '/services' }, { label: 'Pay your bill', href: '/services/pay-your-bill', current: service.slug === 'pay-your-bill' }, { label: 'Report a water problem', href: '/services/report-water-problem', current: service.slug === 'report-water-problem' }, { label: 'Conservation programs', href: '/services/conservation-rebate', current: service.slug === 'conservation-rebate' }, { label: 'New development', href: '/services/new-development', current: service.slug === 'new-development' }, { label: 'Public records', href: '/services/public-records-request', current: service.slug === 'public-records-request' }]} />
       <article className="prose">

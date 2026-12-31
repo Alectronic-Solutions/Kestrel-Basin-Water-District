@@ -3,6 +3,7 @@ import { notices } from '@/content/notices';
 import { Localized } from '@/components/localized';
 import { NextMeetings } from '@/components/next-meetings';
 import { ParallaxHeroImage } from '@/components/parallax-hero-image';
+import { WaterPath } from '@/components/water-path';
 import { WateringDay } from '@/components/watering-day';
 
 const quickLinks = [
@@ -56,10 +57,6 @@ export default function HomePage() {
       </section>
     </div></div>
 
-    <section className="shell py-10 lg:py-14">
-      <h2 className="m-0 text-3xl text-[#123b5d]"><Localized en="Where your rates go" es="A dónde van sus tarifas" /></h2>
-      <p className="mb-0 mt-3 max-w-[65ch]"><Localized en="Most capital money goes to replacing old mains and keeping the reservoir ready for drought. Each project page shows its budget, schedule and status." es="La mayor parte del capital se destina a reemplazar tuberías viejas y a mantener el embalse listo para la sequía. Cada proyecto muestra su presupuesto, calendario y estado." /></p>
-      <Link href="/transparency/compliance#projects" className="mt-4 inline-block font-bold"><Localized en="See the capital projects" es="Ver los proyectos de capital" /></Link>
-    </section>
+    <WaterPath />
   </main>;
 }

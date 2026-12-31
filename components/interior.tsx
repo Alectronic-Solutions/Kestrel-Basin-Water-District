@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import { WaterBand } from './water-band';
 
-export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
-  return <nav aria-label="Breadcrumb" className="border-b border-slate-300 bg-[#f1f5f7]"><div className="shell py-2 text-sm"><ol className="m-0 flex list-none flex-wrap gap-2 p-0">{items.map((item, index) => <li key={`${item.label}-${index}`} className="flex gap-2"><span aria-hidden="true" className={index === 0 ? 'hidden' : ''}>/</span>{item.href ? <Link href={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}</li>)}</ol></div></nav>;
+export function Breadcrumbs({ items, water }: { items: { label: string; href?: string }[]; /** Show this point of the water path under the trail, 0 reservoir to 1 house. */ water?: number }) {
+  return <><nav aria-label="Breadcrumb" className="border-b border-slate-300 bg-[#f1f5f7]"><div className="shell py-2 text-sm"><ol className="m-0 flex list-none flex-wrap gap-2 p-0">{items.map((item, index) => <li key={`${item.label}-${index}`} className="flex gap-2"><span aria-hidden="true" className={index === 0 ? 'hidden' : ''}>/</span>{item.href ? <Link href={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}</li>)}</ol></div></nav>{water !== undefined && <WaterBand at={water} />}</>;
 }
 
 export function SectionNav({ title, links }: { title: string; links: { label: string; href: string; current?: boolean }[] }) {

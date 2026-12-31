@@ -17,7 +17,7 @@ const results = [
 export default function ConsumerConfidenceReportPage() {
   return (
     <main id="main-content">
-      <Breadcrumbs items={[
+      <Breadcrumbs water={0.2} items={[
         { label: 'Home', href: '/' },
         { label: 'Water quality records', href: '/services/water-quality-records' },
         { label: '2025 Consumer Confidence Report' },
