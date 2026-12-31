@@ -60,13 +60,13 @@ export function WaterPath() {
       <div className={css.pin}>
         <WaterScene />
         <div className="shell relative flex h-full flex-col justify-between pb-6 pt-[4.5rem] lg:pb-10 lg:pt-24">
-          <h2 id="path-heading" className="m-0 max-w-[18ch] text-3xl leading-tight text-[#123b5d] md:text-4xl"><Localized en="Where your water comes from, and where your rates go" es="De dónde viene su agua y a dónde van sus tarifas" /></h2>
-          <div className="mb-2 max-w-[34rem] border-t-8 border-[#c98b16] bg-white p-4 lg:mb-0 lg:p-6">
-            <h3 className="m-0 text-2xl text-[#123b5d]"><Localized en={now.name[0]} es={now.name[1]} /></h3>
+          <h2 id="path-heading" className="m-0 max-w-[18ch] text-4xl leading-none text-[#12394a] md:text-5xl"><Localized en="Where your water comes from, and where your rates go" es="De dónde viene su agua y a dónde van sus tarifas" /></h2>
+          <div className="mb-2 max-w-[34rem] rounded-lg bg-white p-4 lg:mb-0 lg:p-6">
+            <h3 className="m-0 text-2xl text-[#12394a]"><Localized en={now.name[0]} es={now.name[1]} /></h3>
             <p className="mb-0 mt-2 min-h-[7.8rem] sm:min-h-[5.6rem]"><Localized en={now.en} es={now.es} /></p>
             <Link href={now.href} className="mt-2 inline-block py-2 font-bold"><Localized en={now.link[0]} es={now.link[1]} /></Link>
             <ol className="m-0 mt-2 grid list-none grid-cols-5 gap-1.5 p-0 pr-12 lg:pr-0">
-              {stops.map((s, i) => <li key={s.href + i}><button type="button" onClick={() => go(i)} aria-current={i === stop ? 'step' : undefined} className="flex h-11 w-full items-center"><span className="sr-only"><Localized en={s.name[0]} es={s.name[1]} /></span><span aria-hidden="true" className={`block h-2.5 w-full ${i <= stop ? 'bg-[#075a9c]' : 'bg-[#b7c4cb]'}`} /></button></li>)}
+              {stops.map((s, i) => <li key={s.href + i}><button type="button" onClick={() => go(i)} aria-current={i === stop ? 'step' : undefined} className="flex h-11 w-full items-center"><span className="sr-only"><Localized en={s.name[0]} es={s.name[1]} /></span><span aria-hidden="true" className={`block h-2.5 w-full ${i <= stop ? 'bg-[#00609a]' : 'bg-[#b7c4cb]'}`} /></button></li>)}
             </ol>
           </div>
         </div>

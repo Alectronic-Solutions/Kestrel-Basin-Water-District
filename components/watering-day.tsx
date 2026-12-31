@@ -23,8 +23,8 @@ export function WateringDay() {
   const days = digits ? schedule[Number(digits) % 2 ? 'odd' : 'even'] : null;
   const allowed = days !== null && today !== null && days.includes(today);
 
-  return <section aria-labelledby="watering-heading" className="self-center border-t-8 border-[#c98b16] bg-white p-5 text-[#1d2935] sm:p-6">
-    <h2 id="watering-heading" className="m-0 text-2xl text-[#123b5d]"><Localized en="Can I water today?" es="¿Puedo regar hoy?" /></h2>
+  return <section aria-labelledby="watering-heading" className="self-end rounded-lg bg-white p-5 text-[#1d2935] shadow-[0_18px_40px_-18px_rgba(18,57,74,.5)] sm:p-6">
+    <h2 id="watering-heading" className="m-0 text-2xl text-[#12394a]"><Localized en="Can I water today?" es="¿Puedo regar hoy?" /></h2>
     <label htmlFor="house-number" className="mt-3 block font-bold"><Localized en="Your house number" es="Su número de casa" /></label>
     <input id="house-number" inputMode="numeric" autoComplete="off" maxLength={6} value={number} onChange={(event) => setNumber(event.target.value)} className="mt-1 h-12 w-32 border-2 border-[#55758d] px-3 text-xl" />
     <div aria-live="polite" className="mt-3 min-h-[5.5rem]">

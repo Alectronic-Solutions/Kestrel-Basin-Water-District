@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import '@fontsource/public-sans/400.css';
-import '@fontsource/public-sans/600.css';
-import '@fontsource/public-sans/700.css';
+import '@fontsource/overpass/400.css';
+import '@fontsource/overpass/600.css';
+import '@fontsource/overpass/700.css';
+import '@fontsource/overpass/800.css';
 import './globals.css';
 import { SiteChrome } from '@/components/site-chrome';
 import { Footer } from '@/components/footer';
@@ -48,15 +49,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       '/contact': 'the Contact page',
     }}
     theme={{
-      '--chat-main': '#123b5d',
+      '--chat-main': '#12394a',
       '--chat-on-main': '#ffffff',
       '--chat-paper': '#ffffff',
-      '--chat-card': '#e7eff3',
+      '--chat-card': '#e0eff5',
       '--chat-ink': '#1d2935',
       '--chat-line': '#9baeb9',
       '--chat-radius': '2px',
-      '--chat-font': "'Public Sans', Arial, sans-serif",
-      '--chat-head-font': "'Public Sans', Arial, sans-serif",
+      '--chat-font': "'Overpass', Arial, sans-serif",
+      '--chat-head-font': "'Overpass', Arial, sans-serif",
     }}
   /></body></html>;
 }

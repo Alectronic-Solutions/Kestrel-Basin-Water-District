@@ -19,7 +19,7 @@ export function LanguageToggle() {
     document.documentElement.dataset.locale = next;
     window.localStorage.setItem('kbwd-language', next);
   };
-  return <button type="button" onClick={toggle} className="underline underline-offset-2 hover:text-white"><Localized en="Español" es="English" /></button>;
+  return <button type="button" onClick={toggle} className="font-bold text-[#00609a] underline underline-offset-2 hover:text-[#00609a]"><Localized en="Español" es="English" /></button>;
 }
 
 export function TextSizeControls() {
@@ -36,5 +36,5 @@ export function TextSizeControls() {
     window.localStorage.setItem('kbwd-text-scale', String(scale));
   }, [preferencesLoaded, scale]);
   const set = (next: number) => setScale(Math.max(90, Math.min(120, next)));
-  return <div role="group" className="flex items-center gap-1" aria-label="Text size controls"><span aria-hidden="true" className="mr-1 text-slate-300">Text size</span><button type="button" onClick={() => set(scale - 10)} aria-label="Decrease text size" className="px-1 hover:text-white">A</button><button type="button" onClick={() => set(100)} aria-label="Reset text size" className="px-1 text-base hover:text-white">A</button><button type="button" onClick={() => set(scale + 10)} aria-label="Increase text size" className="px-1 text-lg hover:text-white">A</button></div>;
+  return <div role="group" className="flex items-center gap-1" aria-label="Text size controls"><span aria-hidden="true" className="mr-1 text-slate-600">Text size</span><button type="button" onClick={() => set(scale - 10)} aria-label="Decrease text size" className="px-1 hover:text-[#00609a]">A</button><button type="button" onClick={() => set(100)} aria-label="Reset text size" className="px-1 text-base hover:text-[#00609a]">A</button><button type="button" onClick={() => set(scale + 10)} aria-label="Increase text size" className="px-1 text-lg hover:text-[#00609a]">A</button></div>;
 }

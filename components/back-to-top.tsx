@@ -23,5 +23,5 @@ export function BackToTop() {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
-  return <button type="button" onClick={returnToTop} className="back-to-top fixed bottom-24 right-5 z-40 inline-flex min-h-11 min-w-11 items-center justify-center border-2 border-[#123b5d] bg-white text-[#123b5d] shadow-none transition-colors hover:bg-[#123b5d] hover:text-white" aria-label="Back to top"><ArrowUp size={22} aria-hidden="true" /></button>;
+  return <button type="button" onClick={returnToTop} className="back-to-top fixed bottom-24 right-5 z-40 inline-flex min-h-11 min-w-11 items-center justify-center border-2 border-[#12394a] bg-white text-[#12394a] shadow-none transition-colors hover:bg-[#12394a] hover:text-white" aria-label="Back to top"><ArrowUp size={22} aria-hidden="true" /></button>;
 }

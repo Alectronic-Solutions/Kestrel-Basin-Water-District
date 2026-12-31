@@ -31,7 +31,7 @@ function House({ x, y, w = 92, d = 84, h = 46, wall = '#f4efe2', roof = '#8a4b3a
     <div style={{ left: x, top: y }}>
       <Face w={w} h={h} top={d} t={`translateZ(${h}px) rotateX(-90deg)`} bg={`linear-gradient(90deg, #0000 14%, #3f6d86 14% 34%, #0000 34% 56%, #5a3a2a 56% 76%, #0000 76%), ${wall}`} />
       <Face w={h} h={d} left={w} t={`translateZ(${h}px) rotateY(90deg)`} bg="#cfc7b4" />
-      <Face w={w} h={r} top={d} t={`translateZ(${h + r}px) rotateX(-90deg)`} bg={wall} clip="polygon(50% 0, 100% 100%, 0 100%)" />
+      <Face w={w} h={r - 4} top={d} t={`translateZ(${h + r - 4}px) rotateX(-90deg)`} bg={wall} clip="polygon(50% 0, 100% 100%, 0 100%)" />
       <Face w={slope} h={d + 12} left={w / 2} top={-4} t={`translateZ(${h + r}px) rotateY(${180 - a}deg)`} bg={roof} />
       <Face w={slope} h={d + 12} left={w / 2} top={-4} t={`translateZ(${h + r}px) rotateY(${a}deg)`} bg={`linear-gradient(90deg, #0002, #0004), ${roof}`} />
     </div>

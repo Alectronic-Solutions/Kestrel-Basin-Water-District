@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { notices } from '@/content/notices';
 import { Localized } from '@/components/localized';
 import { NextMeetings } from '@/components/next-meetings';
-import { ParallaxHeroImage } from '@/components/parallax-hero-image';
 import { WaterPath } from '@/components/water-path';
+import { WaterScene } from '@/components/water-scene';
 import { WateringDay } from '@/components/watering-day';
 
 const quickLinks = [
@@ -20,25 +20,23 @@ const standing = ['stage-1-conservation', 'consumer-confidence-report-2025', 'co
 export default function HomePage() {
   const featured = standing.flatMap((slug) => notices.filter((notice) => notice.slug === slug));
   return <main id="main-content">
-    <section className="relative isolate overflow-hidden bg-[#123b5d]">
-      <ParallaxHeroImage />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,35,55,.94)_0%,rgba(12,48,77,.82)_45%,rgba(12,48,77,.3)_100%)]" />
-      <div className="shell relative grid gap-8 py-9 lg:grid-cols-[1.2fr_.8fr] lg:gap-14 lg:py-16">
-        <div className="self-center text-white">
-          <h1 className="m-0 max-w-[16ch] text-4xl font-bold leading-tight md:text-5xl"><Localized en="Safe water for Arroyo Vale, every day" es="Agua segura para Arroyo Vale, todos los días" /></h1>
-          <p className="mb-0 mt-4 max-w-[46ch] text-lg md:text-xl"><Localized en="Pay a bill, report a leak, check the watering rules or see what the Board is deciding." es="Pague su factura, reporte una fuga, consulte las reglas de riego o vea qué decide la Junta." /></p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/services/pay-your-bill" className="button border-white bg-white text-[#123b5d] hover:bg-[#e7eff3] hover:text-[#0b2d47]"><Localized en="Pay your bill" es="Pagar su factura" /></Link>
-            <Link href="/services/report-water-problem" className="button border-white bg-transparent text-white hover:bg-white hover:text-[#123b5d]"><Localized en="Report a problem" es="Reportar un problema" /></Link>
+    <section className="relative isolate overflow-hidden bg-[#cfe6f0]">
+      <WaterScene className="!absolute inset-0 -z-10" style={{ '--p': 0.93, '--fit': 'var(--hero-fit)', '--at': 'var(--hero-at)' } as React.CSSProperties} />
+      <div className="shell grid min-h-[40rem] content-between gap-10 py-8 lg:min-h-[42rem] lg:grid-cols-[1.35fr_.65fr] lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:py-14">
+        <div className="lg:col-span-2">
+          <h1 className="m-0 max-w-[12ch] text-5xl font-extrabold leading-[.95] text-[#12394a] md:max-w-none md:text-6xl xl:text-[4.1rem]"><Localized en="Safe water for Arroyo Vale, every day" es="Agua segura para Arroyo Vale, todos los días" /></h1>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/services/pay-your-bill" className="button"><Localized en="Pay your bill" es="Pagar su factura" /></Link>
+            <Link href="/services/report-water-problem" className="button secondary"><Localized en="Report a problem" es="Reportar un problema" /></Link>
           </div>
         </div>
-        <WateringDay />
+        <div className="max-w-md self-end lg:col-start-2 lg:-mt-20 lg:max-w-none lg:self-start"><WateringDay /></div>
       </div>
     </section>
 
     <section className="shell py-10 lg:py-14">
-      <h2 className="m-0 text-3xl text-[#123b5d]"><Localized en="What do you need?" es="¿Qué necesita?" /></h2>
-      <ul className="m-0 mt-5 grid list-none gap-x-12 border-t-2 border-[#123b5d] p-0 md:grid-cols-2">
+      <h2 className="m-0 text-3xl text-[#12394a]"><Localized en="What do you need?" es="¿Qué necesita?" /></h2>
+      <ul className="m-0 mt-5 grid list-none gap-x-12 border-t-2 border-[#12394a] p-0 md:grid-cols-2">
         {quickLinks.map(({ en, es, body, bodyEs, href }) => <li key={href} className="border-b border-[#b7c4cb] py-4">
           <Link href={href} className="text-xl font-bold"><Localized en={en} es={es} /></Link>
           <p className="m-0 mt-0.5"><Localized en={body} es={bodyEs} /></p>
@@ -46,13 +44,13 @@ export default function HomePage() {
       </ul>
     </section>
 
-    <div className="border-y border-slate-300 bg-[#f1f5f7]"><div className="shell grid gap-10 py-10 lg:grid-cols-2 lg:py-14">
+    <div className="border-y border-slate-300 bg-[#eef6f9]"><div className="shell grid gap-10 py-10 lg:grid-cols-2 lg:py-14">
       <section aria-labelledby="meetings-heading">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-[#123b5d] pb-2"><h2 id="meetings-heading" className="m-0 text-2xl text-[#123b5d]"><Localized en="Next Board meetings" es="Próximas reuniones de la Junta" /></h2><Link className="font-bold" href="/meetings"><Localized en="Agendas and minutes" es="Agendas y actas" /></Link></div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-[#12394a] pb-2"><h2 id="meetings-heading" className="m-0 text-2xl text-[#12394a]"><Localized en="Next Board meetings" es="Próximas reuniones de la Junta" /></h2><Link className="font-bold" href="/meetings"><Localized en="Agendas and minutes" es="Agendas y actas" /></Link></div>
         <NextMeetings />
       </section>
       <section aria-labelledby="notices-heading">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-[#123b5d] pb-2"><h2 id="notices-heading" className="m-0 text-2xl text-[#123b5d]"><Localized en="Notices" es="Avisos" /></h2><Link className="font-bold" href="/notices"><Localized en="All notices" es="Todos los avisos" /></Link></div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-[#12394a] pb-2"><h2 id="notices-heading" className="m-0 text-2xl text-[#12394a]"><Localized en="Notices" es="Avisos" /></h2><Link className="font-bold" href="/notices"><Localized en="All notices" es="Todos los avisos" /></Link></div>
         <ul className="m-0 list-none divide-y divide-slate-300 p-0">{featured.map((notice) => <li key={notice.slug} className="py-4"><h3 className="m-0 text-lg"><Link href={`/notices/${notice.slug}`}><Localized en={notice.title.en} es={notice.title.es} /></Link></h3><p className="m-0"><Localized en={notice.summary.en} es={notice.summary.es} /></p></li>)}</ul>
       </section>
     </div></div>

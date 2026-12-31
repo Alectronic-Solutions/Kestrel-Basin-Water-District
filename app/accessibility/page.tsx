@@ -11,7 +11,7 @@ export default function AccessibilityPage() {
       <SectionNav title="District" links={[{ label: 'Contact directory', href: '/contact' }, { label: 'Accessibility', href: '/accessibility', current: true }, { label: 'Transparency & compliance', href: '/transparency/compliance' }, { label: 'Employment', href: '/services/job-opportunities' }, { label: 'Public records', href: '/services/public-records-request' }]} />
       <article className="prose">
         
-        <h1 className="mb-2 mt-1 text-4xl text-[#123b5d]">Accessibility statement</h1>
+        <h1 className="mb-2 mt-1 text-4xl text-[#12394a]">Accessibility statement</h1>
         <p className="text-xl">Kestrel Basin Water District is committed to providing information and services that are accessible to people with disabilities.</p>
         <h2>Our accessibility standard</h2>
         <p>We design and review this site against the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA, and applicable Section 508 requirements. Accessibility is an ongoing effort, and this statement does not replace an independent legal or technical conformance evaluation.</p>

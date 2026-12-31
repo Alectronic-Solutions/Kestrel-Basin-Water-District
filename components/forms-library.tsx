@@ -15,7 +15,7 @@ export function FormsLibrary() {
   ) && `${form.title.en} ${form.description.en} ${form.category.en} ${form.title.es} ${form.description.es} ${form.category.es}`.toLowerCase().includes(query.toLowerCase())), [query, category]);
 
   return <>
-    <form className="grid gap-4 border-y border-slate-300 bg-[#f1f5f7] p-4 md:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
+    <form className="grid gap-4 border-y border-slate-300 bg-[#eef6f9] p-4 md:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
       <div><label htmlFor="form-search" className="block text-sm font-bold">Search forms</label><input id="form-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} className="mt-1 w-full border border-slate-500 px-3 py-2" placeholder="e.g., service, rebate, records" /></div>
       <div><label htmlFor="form-category" className="block text-sm font-bold">Filter by category</label><select id="form-category" value={category} onChange={(event) => setCategory(event.target.value)} className="mt-1 w-full border border-slate-500 bg-white px-3 py-2"><option value="All">All categories</option>{categories.map((entry) => <option key={entry}>{entry}</option>)}</select></div>
     </form>

@@ -24,7 +24,7 @@ export default function ConsumerConfidenceReportPage() {
       ]} />
       <article className="prose shell py-8">
         
-        <h1 className="mb-2 mt-1 text-4xl text-[#123b5d]"><Localized en="2025 Consumer Confidence Report" es="Informe de Confianza del Consumidor 2025" /></h1>
+        <h1 className="mb-2 mt-1 text-4xl text-[#12394a]"><Localized en="2025 Consumer Confidence Report" es="Informe de Confianza del Consumidor 2025" /></h1>
         <div className="border-l-4 border-[#8f1d21] bg-[#fff4f4] p-4 text-sm">
           <strong><Localized en="Fictional demonstration:" es="Demostración ficticia:" /></strong>{' '}
           <Localized en="These results do not describe any real water system and must not be used for health or service decisions." es="Estos resultados no describen ningún sistema de agua real y no deben usarse para decisiones de salud o servicio." />
