@@ -8,6 +8,9 @@ type Errors = Partial<Record<FieldName, string>>;
 
 const initialFields: Fields = { name: '', email: '', topic: '', message: '' };
 
+/** Moves focus to the result, which sits above the form, so nobody is left at the button wondering. */
+const showResult = (el: HTMLDivElement | null) => el?.focus();
+
 export function ContactForm() {
   const [ready, setReady] = useState(false);
   const [fields, setFields] = useState<Fields>(initialFields);
@@ -55,7 +58,7 @@ export function ContactForm() {
         </div>
       )}
       {submitted && (
-        <div role="status" className="mb-5 border-t-4 border-[#1e6a44] bg-[#eff8f2] p-4">
+        <div ref={showResult} tabIndex={-1} role="status" className="mb-5 scroll-mt-32 border-t-4 border-[#1e6a44] bg-[#eff8f2] p-4">
           <strong>Nothing was sent, because this is a demonstration.</strong>
           <p className="mb-0 mt-1">On a working site, your {fields.topic.toLowerCase()} message would now be with the right department, and you would get a copy by email.</p>
         </div>
