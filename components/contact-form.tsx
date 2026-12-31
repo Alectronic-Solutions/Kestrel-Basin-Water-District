@@ -47,7 +47,7 @@ export function ContactForm() {
   return (
     <div role="form" aria-label="Demonstration contact form" className="mt-4 border border-slate-400 p-5">
       {Object.keys(errors).length > 0 && (
-        <div ref={errorSummary} id="form-errors" role="alert" tabIndex={-1} className="mb-5 border-l-4 border-[#8f1d21] bg-[#fff4f4] p-4">
+        <div ref={errorSummary} id="form-errors" role="alert" tabIndex={-1} className="mb-5 border-t-4 border-[#8f1d21] bg-[#fff4f4] p-4">
           <strong>Please correct the following {Object.keys(errors).length} error{Object.keys(errors).length === 1 ? '' : 's'}:</strong>
           <ul className="mb-0 mt-1">
             {Object.entries(errors).map(([field, message]) => <li key={field}><a href={`#${field}`}>{message}</a></li>)}
@@ -55,7 +55,7 @@ export function ContactForm() {
         </div>
       )}
       {submitted && (
-        <div role="status" className="mb-5 border-l-4 border-[#1e6a44] bg-[#eff8f2] p-4">
+        <div role="status" className="mb-5 border-t-4 border-[#1e6a44] bg-[#eff8f2] p-4">
           <strong>Nothing was sent, because this is a demonstration.</strong>
           <p className="mb-0 mt-1">On a working site, your {fields.topic.toLowerCase()} message would now be with the right department, and you would get a copy by email.</p>
         </div>

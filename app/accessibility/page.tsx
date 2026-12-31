@@ -28,7 +28,7 @@ export default function AccessibilityPage() {
         <PageStamp />
         <Helpful />
       </article>
-      <div className="space-y-4"><ContactCard division="Accessibility Coordinator" phone="(559) 555-0140" email="accessibility@kestrelbasin.example" /><aside className="border-l-4 border-[#c98b16] bg-[#fff8e9] p-4 text-sm"><strong>Document access</strong><p className="mb-0">If a PDF or other document is not usable for you, tell us the document title and preferred format. We can help identify an accessible alternative.</p></aside></div>
+      <div className="space-y-4"><ContactCard division="Accessibility Coordinator" phone="(559) 555-0140" email="accessibility@kestrelbasin.example" /><aside className="border-t-4 border-[#c98b16] bg-[#fff8e9] p-4 text-sm"><strong>Document access</strong><p className="mb-0">If a PDF or other document is not usable for you, tell us the document title and preferred format. We can help identify an accessible alternative.</p></aside></div>
     </div>
   </main>;
 }
