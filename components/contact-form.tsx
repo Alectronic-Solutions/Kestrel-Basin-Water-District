@@ -56,8 +56,8 @@ export function ContactForm() {
       )}
       {submitted && (
         <div role="status" className="mb-5 border-l-4 border-[#1e6a44] bg-[#eff8f2] p-4">
-          <strong>Your demonstration message was validated.</strong>
-          <p className="mb-0 mt-1">Nothing was sent or stored. This fictional site does not accept service requests.</p>
+          <strong>Nothing was sent, because this is a demonstration.</strong>
+          <p className="mb-0 mt-1">On a working site, your {fields.topic.toLowerCase()} message would now be with the right department, and you would get a copy by email.</p>
         </div>
       )}
       {!ready && <p role="status" className="mt-0 text-sm">Loading the private, browser-only demonstration form.</p>}
@@ -92,7 +92,7 @@ export function ContactForm() {
         <textarea required disabled={!ready} maxLength={2000} aria-invalid={Boolean(errors.message)} aria-describedby={describedBy('message')} id="message" name="message" rows={6} value={fields.message} onChange={(event) => update('message', event.target.value)} className="mt-1 w-full border border-slate-500 px-3 py-2 disabled:bg-slate-100" />
         {errors.message && <p id="message-error" className="mb-0 mt-1 text-sm text-[#8f1d21]">{errors.message}</p>}
       </div>
-      <button className="button mt-5 disabled:cursor-not-allowed disabled:opacity-60" type="button" disabled={!ready} onClick={validate}>Validate message</button>
+      <button className="button mt-5 disabled:cursor-not-allowed disabled:opacity-60" type="button" disabled={!ready} onClick={validate}>Send message</button>
     </div>
   );
 }

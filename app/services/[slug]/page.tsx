@@ -6,6 +6,7 @@ import { serviceGuidance } from '@/content/service-guidance';
 import { serviceSubmissions } from '@/content/service-submission';
 import { services } from '@/content/services';
 import { Breadcrumbs, ContactCard, PageStamp, SectionNav } from '@/components/interior';
+import { longDate } from '@/lib/dates';
 import { Localized } from '@/components/localized';
 import { Helpful } from '@/components/helpful';
 import { ServiceAreaExplorer } from '@/components/service-area-explorer';
@@ -75,7 +76,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
         <section><h2><Localized en={guidance.detailHeading.en} es={guidance.detailHeading.es} /></h2><p><Localized en={guidance.detail.en} es={guidance.detail.es} /></p></section>
 
-        {relatedForms.length > 0 && <section aria-labelledby="related-forms-heading"><h2 id="related-forms-heading"><Localized en="Related forms" es="Formularios relacionados" /></h2><ul className="related-form-list">{relatedForms.map((form) => <li key={form.id}><a href={publicAsset(`/documents/forms/${form.id}.pdf`)}><Localized en={form.title.en} es={form.title.es} /> ({form.format}, {form.size})</a><span className="text-sm">, <Localized en={`revised ${form.revised}`} es={`revisado ${form.revised}`} /></span></li>)}</ul></section>}
+        {relatedForms.length > 0 && <section aria-labelledby="related-forms-heading"><h2 id="related-forms-heading"><Localized en="Related forms" es="Formularios relacionados" /></h2><ul className="related-form-list">{relatedForms.map((form) => <li key={form.id}><a href={publicAsset(`/documents/forms/${form.id}.pdf`)}><Localized en={form.title.en} es={form.title.es} /> ({form.format}, {form.size})</a><span className="text-sm">, <Localized en={`revised ${longDate(form.revised)}`} es={`revisado ${longDate(form.revised, 'es')}`} /></span></li>)}</ul></section>}
 
         {service.slug === 'water-quality-records' && <section aria-labelledby="available-report-heading"><h2 id="available-report-heading"><Localized en="Available report" es="Informe disponible" /></h2><p><Link href="/water-quality/consumer-confidence-report-2025"><Localized en="2025 Consumer Confidence Report (accessible HTML)" es="Informe de Confianza del Consumidor 2025 (HTML accesible)" /></Link></p><p className="text-sm"><Localized en="This fictional report demonstrates an accessible alternative to an untagged PDF." es="Este informe ficticio demuestra una alternativa accesible a un PDF sin etiquetas." /></p></section>}
 

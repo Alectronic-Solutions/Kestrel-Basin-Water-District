@@ -43,12 +43,13 @@ FORMS = [
 ]
 
 MEETINGS = [
+    "2026-12-09-regular", "2026-11-18-regular", "2026-10-28-regular", "2026-10-14-regular",
     "2026-08-12-regular", "2026-08-26-regular", "2026-09-09-regular", "2026-09-23-regular",
     "2026-07-22-regular", "2026-07-08-regular", "2026-06-24-regular", "2026-06-10-regular",
     "2026-05-27-regular", "2026-05-13-regular", "2026-04-22-regular", "2026-04-08-regular",
     "2026-03-25-regular", "2026-03-11-regular",
 ]
-MINUTES = MEETINGS[4:]
+MINUTES = MEETINGS[1:]
 
 def styles():
     base = getSampleStyleSheet()
