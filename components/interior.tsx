@@ -26,7 +26,7 @@ const phoneHref = (phone: string) => {
 
 export function ContactCard({ division = 'Customer Services', phone = '(559) 555-0140', email }: { division?: string; phone?: string; email?: string }) {
   const resolvedEmail = email ?? divisionEmails[division] ?? 'info@kestrelbasin.example';
-  return <aside aria-label={`${division} contact`} className="border border-slate-400 bg-white"><h2 className="m-0 bg-[#e7eff3] px-4 py-2 text-base text-[#123b5d]">Contact {division}</h2><div className="p-4 text-sm"><p className="mt-0"><strong>Phone</strong><br /><a href={`tel:${phoneHref(phone)}`}>{phone}</a></p><p><strong>Email</strong><br /><a href={`mailto:${resolvedEmail}`}>{resolvedEmail}</a></p><p className="mb-0"><strong>Office hours</strong><br />Monday to Friday<br />8 a.m. to 5 p.m.</p></div></aside>;
+  return <aside aria-label={`${division} contact`} className="self-start border border-slate-400 bg-white"><h2 className="m-0 bg-[#e7eff3] px-4 py-2 text-base text-[#123b5d]">Contact {division}</h2><div className="p-4 text-sm"><p className="mt-0"><strong>Phone</strong><br /><a href={`tel:${phoneHref(phone)}`}>{phone}</a></p><p><strong>Email</strong><br /><a href={`mailto:${resolvedEmail}`}>{resolvedEmail}</a></p><p className="mb-0"><strong>Office hours</strong><br />Monday to Friday<br />8 a.m. to 5 p.m.</p></div></aside>;
 }
 
 export function PageStamp({ date = 'December 31, 2026' }: { date?: string }) {
