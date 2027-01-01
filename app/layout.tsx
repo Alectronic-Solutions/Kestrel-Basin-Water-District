@@ -6,6 +6,7 @@ import '@fontsource/overpass/800.css';
 import './globals.css';
 import './reveal.css';
 import './lines.css';
+import './scroll.css';
 import { SiteChrome } from '@/components/site-chrome';
 import { Footer } from '@/components/footer';
 import { DemoChat } from '@/components/DemoChat';
