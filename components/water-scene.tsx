@@ -1,34 +1,36 @@
-import type { CSSProperties } from 'react';
-import land from './water-art/land.avif';
-import landSmall from './water-art/land-small.avif';
-import pipe from './water-art/pipe.avif';
-import pipeSmall from './water-art/pipe-small.avif';
-import css from './water-path.module.css';
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { PhotoScene, type PhotoHandle } from './photo-scene';
+import type { Path } from '@/lib/photo-gl';
 
 /*
-  Reservoir, treatment, pumps and tank, the main under the street, and a house, as one long rendered model.
-  The pipe with water in it is a second picture laid over the first and uncovered from left to right.
-  Decorative: the words beside it carry the information.
+  Photos of the system in public/photos/water: 0 reservoir, 1 treatment, 2 tank, 3 the main, 4 your tap, and "hero", the wide view.
+  Each has a depth map, so the camera can drift through it as the page scrolls. Decorative: the words beside it carry the information.
 */
-type Art = { src: string };
+const drift: Path = (_, p) => ({ x: 0.06 * p, z: 0.3 * p, zoom: 1 + 0.13 * p });
 
-function Picture({ large, small, lazy }: { large: Art; small: Art; lazy?: boolean }) {
+/** One photo of the system that moves a little as it scrolls by. */
+export function WaterScene({ photo, className = '', lazy }: { photo: 'hero' | 0 | 1 | 2 | 3 | 4; className?: string; lazy?: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  const scene = useRef<PhotoHandle>(null);
+  const index = photo === 'hero' ? 0 : photo;
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const b = box.current?.getBoundingClientRect();
+      if (b) scene.current?.to(0, Math.min(1, Math.max(0, -b.top / b.height)));
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    return () => { window.removeEventListener('scroll', queue); cancelAnimationFrame(frame); };
+  }, [index]);
   return (
-    <picture>
-      <source media="(max-width: 767px)" srcSet={small.src} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={large.src} width={2100} height={1008} alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" />
-    </picture>
-  );
-}
-
-export function WaterScene({ className, style, lazy }: { className?: string; style?: CSSProperties; lazy?: boolean }) {
-  return (
-    <div className={`${css.stage} ${className ?? ''}`} style={style} data-water aria-hidden="true">
-      <div className={css.world}>
-        <Picture large={land} small={landSmall} lazy={lazy} />
-        <div className={css.wipe}><div><Picture large={pipe} small={pipeSmall} lazy={lazy} /></div></div>
-      </div>
+    <div ref={box} className={className}>
+      <PhotoScene handle={scene} dir={photo === 'hero' ? 'water/wide' : 'water'} from={index} width={1920} height={1080} at={[0.5, photo === 2 ? 0.62 : photo === 4 ? 0.3 : 0.4]} path={drift} lazy={lazy} phone="(max-width: 767px)" className="h-full" />
     </div>
   );
 }

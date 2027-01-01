@@ -9,6 +9,7 @@ import { Footer } from '@/components/footer';
 import { DemoChat } from '@/components/DemoChat';
 import { BackToTop } from '@/components/back-to-top';
 import { publicAsset, publicBasePath } from '@/lib/paths';
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/sample-bar';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const metadataBase = siteUrl ? new URL(siteUrl) : undefined;
@@ -28,7 +29,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><body><a className="skip-link" href="#main-content">Skip to main content</a><SiteChrome />{children}<Footer /><BackToTop /><DemoChat
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} /></head><body><a className="skip-link" href="#main-content">Skip to main content</a>
+        <SampleBar /><SiteChrome />{children}<Footer /><BackToTop /><DemoChat
     site="kestrel-basin"
     name="Kestrel Basin Water District"
     note="AI assistant for a fictional water district. It can make mistakes. For a main break or no water, call the 24-hour line."

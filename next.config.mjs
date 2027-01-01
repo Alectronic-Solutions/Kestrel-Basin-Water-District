@@ -8,6 +8,7 @@ const nextConfig = {
   images: { unoptimized: true },
   trailingSlash: true,
   basePath: basePath || undefined,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   assetPrefix: basePath || undefined,
   outputFileTracingRoot: process.cwd(),
 };

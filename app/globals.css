@@ -71,6 +71,8 @@ tbody tr:nth-child(even) { background: #eef6f9; }
 
 .alert-bar { background: #f5dca4; color: #2b2213; font-size: .95rem; }
 .alert-bar a { color: #2b2213; font-weight: 700; }
+/* The permanent notice. It waits while the sample bar says the same thing, and comes back once that is closed. */
+html[data-sample-bar="open"] .demo-bar { display: none; }
 .demo-bar { background: #fff; color: #1d2935; border-bottom: 1px solid #d5e2e8; font-size: .95rem; text-align: center; }
 .primary-nav { position: sticky; top: 0; z-index: 60; border-block: 1px solid #c3d5dd; background: #fff; }
 .primary-nav :target, main [id] { scroll-margin-top: 4rem; }
@@ -116,7 +118,7 @@ tbody tr:nth-child(even) { background: #eef6f9; }
   .responsive-table tbody tr:nth-child(even) { background: #eef6f9; }
   .responsive-table td, .responsive-table th[scope="row"] { border: 0; background: transparent !important; padding: .5rem 0; color: var(--kbwd-slate); text-align: left; }
   .responsive-table td::before, .responsive-table th[scope="row"]::before { display: block; margin-bottom: .12rem; color: var(--kbwd-primary); content: attr(data-label); font-size: .78rem; font-weight: 800; }
-  .back-to-top { right: .85rem !important; bottom: 5.5rem !important; min-width: 3rem !important; min-height: 3rem !important; }
+  .back-to-top { display: none !important; }
   .footer-legal { align-items: flex-start; }
   .footer-copyright { width: 100%; margin-left: 0 !important; padding-top: .35rem; }
   .footer-credit { border-left: 0; padding-left: 0; }
@@ -127,6 +129,76 @@ tbody tr:nth-child(even) { background: #eef6f9; }
   .site-name { font-size: 1.25rem !important; }
 }
 
-:root { --hero-fit: 1; --hero-at: 82%; }
-@media (max-width: 767px) { :root { --hero-fit: .6; --hero-at: 52%; } }
-@media (min-width: 768px) and (max-width: 1023px) { :root { --hero-fit: .85; --hero-at: 60%; } }
+
+/* Thin sample site bar. Set the three colors to match the site (text needs 4.5:1 on the background). */
+:root { --sample-bar: 32px; }
+html[data-sample-bar='closed'] { --sample-bar: 0px; }
+.sample-bar {
+  --sb-bg: #e0eff5;
+  --sb-text: #12394a;
+  --sb-link: #12394a;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 40px 0 12px;
+  overflow: hidden;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-size: 14px;
+  line-height: 32px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sample-bar p { margin: 0; font: inherit; color: inherit; }
+.sample-bar a {
+  color: var(--sb-link);
+  font-weight: 600;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sample-bar button {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sample-bar button:hover { opacity: 0.75; }
+.sample-bar :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sample-bar svg { display: block; width: 12px; height: 12px; }
+.sample-bar .sb-short { display: none; }
+html[data-sample-bar='closed'] .sample-bar { display: none; }
+html:not([data-sample-bar]) .sample-bar button { display: none; }
+@media (max-width: 719px) {
+  .sample-bar .sb-long { display: none; }
+  .sample-bar .sb-short { display: inline; }
+}
+@media (max-width: 359px) {
+  .sample-bar { gap: 8px; font-size: 13px; padding-left: 8px; padding-right: 34px; }
+}
+@media print { .sample-bar { display: none; } }
+@media (forced-colors: active) { .sample-bar { border-bottom: 1px solid; } }
+
+/* Photographs with depth (PhotoScene). The canvas sits exactly over the picture and shows once it has drawn. */
+.photo-scene { position: relative; overflow: hidden; pointer-events: none; }
+.photo-scene picture, .photo-scene span { display: contents; }
+.photo-scene img, .photo-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
+.photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
+.photo-scene canvas[data-on] { opacity: 1; }

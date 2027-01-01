@@ -20,11 +20,12 @@ const standing = ['stage-1-conservation', 'consumer-confidence-report-2025', 'co
 export default function HomePage() {
   const featured = standing.flatMap((slug) => notices.filter((notice) => notice.slug === slug));
   return <main id="main-content">
-    <section className="relative isolate overflow-hidden bg-[#cfe6f0]">
-      <WaterScene className="!absolute inset-0 -z-10" style={{ '--p': 1.06, '--fit': 'var(--hero-fit)', '--at': 'var(--hero-at)' } as React.CSSProperties} />
+    <section className="relative isolate overflow-hidden bg-[#1d5570]">
+      <WaterScene photo="hero" className="absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#082836]/80 via-[#082836]/45 to-transparent lg:bg-gradient-to-r" />
       <div className="shell grid min-h-[40rem] content-between gap-52 py-8 lg:gap-10 lg:min-h-[42rem] lg:grid-cols-[1.35fr_.65fr] lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:py-14">
         <div className="lg:col-span-2">
-          <h1 className="m-0 max-w-[12ch] text-5xl font-extrabold leading-[.95] text-[#12394a] md:max-w-none md:text-6xl xl:text-[4.1rem]"><Localized en="Safe water for Arroyo Vale, every day" es="Agua segura para Arroyo Vale, todos los días" /></h1>
+          <h1 className="m-0 max-w-[12ch] text-5xl font-extrabold leading-[.95] text-white md:text-6xl xl:text-[4.1rem]"><Localized en="Safe water for Arroyo Vale, every day" es="Agua segura para Arroyo Vale, todos los días" /></h1>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/services/pay-your-bill" className="button"><Localized en="Pay your bill" es="Pagar su factura" /></Link>
             <Link href="/services/report-water-problem" className="button secondary"><Localized en="Report a problem" es="Reportar un problema" /></Link>
