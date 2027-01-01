@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Breadcrumbs, PageStamp, SectionNav } from '@/components/interior';
 import { services } from '@/content/services';
 
-export const metadata = { title: 'Site map' };
+export const metadata = { title: 'Site map', description: 'Every page on the Kestrel Basin Water District website in one list.' };
 
 const primaryLinks = [{ label: 'Home', href: '/' }, { label: 'Services directory', href: '/services' }, { label: 'Forms library', href: '/forms' }, { label: 'Board meetings', href: '/meetings' }, { label: 'Public notices', href: '/notices' }, { label: 'Contact directory', href: '/contact' }];
 const districtLinks = [{ label: 'Bill estimator', href: '/estimator' }, { label: 'Accessibility statement', href: '/accessibility' }, { label: 'Transparency & compliance', href: '/transparency/compliance' }, { label: 'Privacy policy', href: '/privacy' }, { label: 'Public records request', href: '/services/public-records-request' }];

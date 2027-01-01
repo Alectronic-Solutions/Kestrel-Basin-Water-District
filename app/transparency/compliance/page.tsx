@@ -4,7 +4,7 @@ import { Breadcrumbs, ContactCard, PageStamp, SectionNav } from '@/components/in
 import { Helpful } from '@/components/helpful';
 import { Localized } from '@/components/localized';
 
-export const metadata = { title: 'Transparency and compliance' };
+export const metadata = { title: 'Transparency and compliance', description: 'Finances, compensation, Board agendas, records requests and capital projects in one place.' };
 const compliance = [
   ['District contact information', 'District address, phone numbers, and department directory are published.', '/contact'],
   ['Most recent Board agenda', 'Current and upcoming Board agendas are posted with timestamps.', '/meetings'],

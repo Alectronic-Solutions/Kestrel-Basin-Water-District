@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Breadcrumbs, ContactCard, PageStamp, SectionNav } from '@/components/interior';
 import { Helpful } from '@/components/helpful';
 
-export const metadata = { title: 'Accessibility statement' };
+export const metadata = { title: 'Accessibility statement', description: 'How this website works with keyboards, screen readers and zoom, known limits, and how to ask for help.' };
 
 export default function AccessibilityPage() {
   return <main id="main-content">

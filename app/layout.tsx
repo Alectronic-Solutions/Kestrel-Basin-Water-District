@@ -12,7 +12,8 @@ import { publicAsset, publicBasePath } from '@/lib/paths';
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/sample-bar';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const metadataBase = siteUrl ? new URL(siteUrl) : undefined;
+const metadataBase = new URL(siteUrl ?? 'https://alectronic-solutions.github.io/kestrel-basin-water-district');
+const shareImage = { url: '/og.jpg', width: 1200, height: 630, alt: 'The reservoir above Arroyo Vale' };
 
 export const metadata: Metadata = {
   metadataBase,
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   icons: { icon: publicAsset('/icon.svg'), shortcut: publicAsset('/icon.svg'), apple: publicAsset('/apple-touch-icon.png') },
   manifest: publicAsset('/manifest.webmanifest'),
-  openGraph: { type: 'website', locale: 'en_US', siteName: 'Kestrel Basin Water District', title: 'Kestrel Basin Water District', description: 'Public information and service guidance for a fictional water district demonstration website.' },
-  twitter: { card: 'summary', title: 'Kestrel Basin Water District', description: 'Public information and service guidance for a fictional water district demonstration website.' },
+  openGraph: { images: [shareImage], type: 'website', locale: 'en_US', siteName: 'Kestrel Basin Water District', title: 'Kestrel Basin Water District', description: 'Public information and service guidance for a fictional water district demonstration website.' },
+  twitter: { card: 'summary_large_image', images: [shareImage.url], title: 'Kestrel Basin Water District', description: 'Public information and service guidance for a fictional water district demonstration website.' },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
