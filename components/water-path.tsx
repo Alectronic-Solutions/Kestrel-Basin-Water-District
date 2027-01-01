@@ -18,6 +18,8 @@ const stops = [
 // Each stop is its own photo. The camera moves in while you read, then the next photo comes through.
 const walk: Path = (i, p) => {
   const t = Math.min(1, Math.max(0, p * 5 - i));
+  // The tank is all straight lines, which bend if the camera moves far.
+  if (i === 2) return { z: 0.06 * t, zoom: 1 + 0.16 * t };
   return { x: i % 2 ? -0.05 * t : 0.05 * t, z: 0.3 * t, zoom: 1 + 0.12 * t };
 };
 
