@@ -8,6 +8,7 @@ import { services } from '@/content/services';
 import { Breadcrumbs, ContactCard, PageStamp, SectionNav } from '@/components/interior';
 import { longDate } from '@/lib/dates';
 import { Localized } from '@/components/localized';
+import { DripCalculator } from '@/components/drip-calculator';
 import { Helpful } from '@/components/helpful';
 import { ServiceAreaExplorer } from '@/components/service-area-explorer';
 import { publicAsset } from '@/lib/paths';
@@ -81,6 +82,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
         {service.slug === 'water-quality-records' && <section aria-labelledby="available-report-heading"><h2 id="available-report-heading"><Localized en="Available report" es="Informe disponible" /></h2><p><Link href="/water-quality/consumer-confidence-report-2025"><Localized en="2025 Consumer Confidence Report (accessible HTML)" es="Informe de Confianza del Consumidor 2025 (HTML accesible)" /></Link></p><p className="text-sm"><Localized en="This fictional report demonstrates an accessible alternative to an untagged PDF." es="Este informe ficticio demuestra una alternativa accesible a un PDF sin etiquetas." /></p></section>}
 
         {service.slug === 'district-map' && <ServiceAreaExplorer />}
+
+        {service.slug === 'leak-adjustment' && <DripCalculator />}
 
         <h2><Localized en="What happens next" es="Qué sucede después" /></h2>
         <p><Localized en={guidance.nextSteps.en} es={guidance.nextSteps.es} /></p>

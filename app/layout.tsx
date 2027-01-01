@@ -4,6 +4,7 @@ import '@fontsource/overpass/600.css';
 import '@fontsource/overpass/700.css';
 import '@fontsource/overpass/800.css';
 import './globals.css';
+import './reveal.css';
 import { SiteChrome } from '@/components/site-chrome';
 import { Footer } from '@/components/footer';
 import { DemoChat } from '@/components/DemoChat';
