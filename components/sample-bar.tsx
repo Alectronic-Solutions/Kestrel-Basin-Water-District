@@ -1,7 +1,7 @@
 /* The thin sample site bar. No client code: SAMPLE_BAR_JS runs in the head, so a closed bar never flashes back. */
 export default function SampleBar() {
   return (
-    <aside className="sample-bar" aria-label="About this sample site" data-pagefind-ignore="">
+    <aside lang="en" className="sample-bar" aria-label="About this sample site" data-pagefind-ignore="">
       <p>
         <span className="sb-long">This is a sample site. Yours could look this good.</span>
         <span className="sb-short">Sample site. Want one like it?</span>

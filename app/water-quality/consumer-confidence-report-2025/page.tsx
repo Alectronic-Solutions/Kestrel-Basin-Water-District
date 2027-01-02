@@ -1,3 +1,4 @@
+import { Label } from '@/components/label';
 import Link from 'next/link';
 import { Breadcrumbs, PageStamp } from '@/components/interior';
 import { Localized } from '@/components/localized';
@@ -33,10 +34,10 @@ export default function ConsumerConfidenceReportPage() {
         <h2><Localized en="Water quality summary" es="Resumen de calidad del agua" /></h2>
         <p><Localized en="The fictional District collected samples throughout 2025. Every demonstration result shown below is beneath its listed regulatory limit." es="El Distrito ficticio recolectó muestras durante 2025. Cada resultado de demostración a continuación está por debajo de su límite reglamentario indicado." /></p>
         <div className="table-wrap">
-          <table className="responsive-table">
+          <table role="table" className="responsive-table">
             <caption><Localized en="Selected 2025 demonstration monitoring results" es="Resultados seleccionados de monitoreo de demostración de 2025" /></caption>
-            <thead><tr><th scope="col"><Localized en="Substance" es="Sustancia" /></th><th scope="col"><Localized en="Detected level" es="Nivel detectado" /></th><th scope="col"><Localized en="Regulatory limit" es="Límite reglamentario" /></th><th scope="col"><Localized en="Violation" es="Infracción" /></th></tr></thead>
-            <tbody>{results.map(([substance, detected, limit, violation]) => <tr key={substance}><th scope="row" data-label="Substance" className="bg-white text-[#1d2935]">{substance}</th><td data-label="Detected level">{detected}</td><td data-label="Regulatory limit">{limit}</td><td data-label="Violation">{violation}</td></tr>)}</tbody>
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><Localized en="Substance" es="Sustancia" /></th><th role="columnheader" scope="col"><Localized en="Detected level" es="Nivel detectado" /></th><th role="columnheader" scope="col"><Localized en="Regulatory limit" es="Límite reglamentario" /></th><th role="columnheader" scope="col"><Localized en="Violation" es="Infracción" /></th></tr></thead>
+            <tbody role="rowgroup">{results.map(([substance, detected, limit, violation]) => <tr role="row" key={substance}><th role="rowheader" scope="row" data-label="Substance" data-label-es="Sustancia" className="bg-white text-[#1d2935]"><Label of={substance} /></th><td role="cell" data-label="Detected level" data-label-es="Nivel detectado">{detected}</td><td role="cell" data-label="Regulatory limit" data-label-es="Límite reglamentario">{limit}</td><td role="cell" data-label="Violation" data-label-es="Infracción"><Label of={violation} /></td></tr>)}</tbody>
           </table>
         </div>
 
@@ -49,7 +50,7 @@ export default function ConsumerConfidenceReportPage() {
         <h2><Localized en="Questions and alternate formats" es="Preguntas y formatos alternativos" /></h2>
         <p><Localized en="For this demonstration, return to the water-quality service page for fictional contact information and format guidance." es="Para esta demostración, vuelva a la página del servicio de calidad del agua para obtener información de contacto ficticia y orientación sobre formatos." /></p>
         <p><Link href="/services/water-quality-records"><Localized en="Return to water quality records" es="Volver a registros de calidad del agua" /></Link></p>
-        <PageStamp date="July 29, 2026" />
+        <PageStamp date="2026-07-29" />
       </article>
     </main>
   );

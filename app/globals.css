@@ -16,7 +16,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; overflow-x: clip; }
 body { margin: 0; overflow-x: clip; background: var(--kbwd-bg); color: var(--kbwd-slate); font-family: 'Overpass', Arial, Helvetica, sans-serif; font-size: 1.125rem; line-height: 1.55; }
 img, svg, video { max-width: 100%; height: auto; }
 a { color: var(--kbwd-interactive); text-decoration-line: underline; text-underline-offset: 0.14em; }
@@ -75,7 +75,6 @@ tbody tr:nth-child(even) { background: #eef6f9; }
 html[data-sample-bar="open"] .demo-bar { display: none; }
 .demo-bar { background: #fff; color: #1d2935; border-bottom: 1px solid #d5e2e8; font-size: .95rem; text-align: center; }
 .primary-nav { position: sticky; top: 0; z-index: 60; border-block: 1px solid #c3d5dd; background: #fff; }
-.primary-nav :target, main [id] { scroll-margin-top: 4rem; }
 .primary-nav__mobile-toggle { display: none; }
 
 
@@ -118,6 +117,7 @@ html[data-sample-bar="open"] .demo-bar { display: none; }
   .responsive-table tbody tr:nth-child(even) { background: #eef6f9; }
   .responsive-table td, .responsive-table th[scope="row"] { border: 0; background: transparent !important; padding: .5rem 0; color: var(--kbwd-slate); text-align: left; }
   .responsive-table td::before, .responsive-table th[scope="row"]::before { display: block; margin-bottom: .12rem; color: var(--kbwd-primary); content: attr(data-label); font-size: .78rem; font-weight: 800; }
+  html[data-locale="es"] .responsive-table td::before, html[data-locale="es"] .responsive-table th[scope="row"]::before { content: attr(data-label-es); }
   .back-to-top { display: none !important; }
   .footer-legal { align-items: flex-start; }
   .footer-copyright { width: 100%; margin-left: 0 !important; padding-top: .35rem; }
@@ -202,3 +202,21 @@ html:not([data-sample-bar]) .sample-bar button { display: none; }
 /* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
 .photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
 .photo-scene canvas[data-on] { opacity: 1; }
+
+/* Hint text in empty fields, dark enough to read. */
+input::placeholder, textarea::placeholder { color: #51606e; opacity: 1; }
+
+/* Windows high contrast. The system swaps the colors, so chosen options and filled links need their own marks. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) :not(svg, svg *, img, input) {
+    background: transparent !important;
+    color: HighlightText !important;
+  }
+  a:is([class*="bg-"], [class*="btn"], [class*="button"]):not(:focus-visible) { outline: 1px solid LinkText; outline-offset: -1px; }
+  :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
+}
