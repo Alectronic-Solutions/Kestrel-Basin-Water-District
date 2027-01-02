@@ -44,13 +44,15 @@ npm run build
 The public PDF downloads in `public/documents/` are generated locally and copied
 into the static export. Regenerate them after changing document titles or content:
 
-```powershell
-python -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install --requirement requirements-docs.txt
-& .\.venv\Scripts\python.exe scripts\generate_demo_documents.py
+```bash
+npm run documents   # needs Node 22.18 or later, no packages
 ```
 
-The documents are fictional, searchable PDFs intended to demonstrate the public
+`scripts/make-documents.mjs` holds the words. `scripts/pdf/pdf.ts` writes the files as tagged PDFs
+(PDF/UA-1): real headings and lists, a title and a language, embedded fonts, and boxes that can be filled in on
+screen. File sizes go into `content/document-sizes.json`, which the links read.
+
+The documents are fictional, tagged PDFs intended to demonstrate the public
 records, agenda, minutes, finance, and forms experience. They do not accept
 submissions or constitute official district materials.
 

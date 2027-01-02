@@ -1,0 +1,5 @@
+/* The walk from the reservoir to the tap. The heading stays on plain ground and the photos fill the rest. */
+.track { position: relative; height: 420svh; }
+.pin { position: sticky; top: 0; height: 100svh; min-height: 38rem; overflow: hidden; display: grid; grid-template-rows: auto 1fr; background: #eef6f9; }
+.photos { position: absolute !important; inset: 0; }
+@media (prefers-reduced-motion: reduce) { .track { height: auto; } .pin { position: relative; height: 46rem; } }

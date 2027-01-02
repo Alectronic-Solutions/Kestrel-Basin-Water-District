@@ -8,7 +8,7 @@ const guidanceByDepartment: Record<string, NoticeGuidance> = {
   Operations: {
     heading: b('What to expect', 'Qué esperar'),
     detail: b('District crews may need access to public streets, hydrants, valves, or other water facilities while this work is underway. Temporary pressure changes, brief discoloration, or traffic activity can occur during routine system work.', 'Las cuadrillas del Distrito pueden necesitar acceso a calles públicas, hidrantes, válvulas u otras instalaciones de agua mientras se realiza este trabajo. Pueden ocurrir cambios temporales de presión, decoloración breve o actividad de tráfico durante el trabajo rutinario del sistema.'),
-    actions: [b('Keep clear of work areas and do not move cones, barricades, or equipment.', 'Manténgase alejado de las áreas de trabajo y no mueva conos, barricadas ni equipos.'), b('If water remains discolored or pressure does not return after the work window, call the 24-hour Operations line at (555) 010-0111.', 'Si el agua permanece decolorada o la presión no regresa después del periodo de trabajo, llame a la línea de Operaciones de 24 horas al (555) 010-0111.')],
+    actions: [b('Keep clear of work areas and do not move cones, barricades, or equipment.', 'Manténgase alejado de las áreas de trabajo y no mueva conos, barricadas ni equipos.'), b('If water remains discolored or pressure does not return after the work window, call the 24-hour Operations line at (559) 555-0111.', 'Si el agua permanece decolorada o la presión no regresa después del periodo de trabajo, llame a la línea de Operaciones de 24 horas al (559) 555-0111.')],
   },
   'District Clerk': {
     heading: b('How to participate', 'Cómo participar'),
@@ -28,7 +28,7 @@ const guidanceByDepartment: Record<string, NoticeGuidance> = {
   'Customer Services': {
     heading: b('Customer service information', 'Información de servicio al cliente'),
     detail: b('This notice may affect counter service, payment timing, meter access, or other account-related work. Emergency water response remains available outside normal office hours.', 'Este aviso puede afectar el servicio en ventanilla, el tiempo de pagos, el acceso a medidores u otro trabajo relacionado con cuentas. La respuesta a emergencias de agua sigue disponible fuera del horario normal de oficina.'),
-    actions: [b('Plan routine visits and payments before the date listed when possible, and keep your account number available if you call.', 'Planifique visitas y pagos rutinarios antes de la fecha indicada cuando sea posible y tenga disponible su número de cuenta si llama.'), b('For a water emergency, call (555) 010-0111. For account assistance during business hours, call (555) 010-0140.', 'Para una emergencia de agua, llame al (555) 010-0111. Para ayuda con cuentas durante el horario de oficina, llame al (555) 010-0140.')],
+    actions: [b('Plan routine visits and payments before the date listed when possible, and keep your account number available if you call.', 'Planifique visitas y pagos rutinarios antes de la fecha indicada cuando sea posible y tenga disponible su número de cuenta si llama.'), b('For a water emergency, call (559) 555-0111. For account assistance during business hours, call (559) 555-0140.', 'Para una emergencia de agua, llame al (559) 555-0111. Para ayuda con cuentas durante el horario de oficina, llame al (559) 555-0140.')],
   },
   'Water Quality': {
     heading: b('Water quality information', 'Información sobre calidad del agua'),

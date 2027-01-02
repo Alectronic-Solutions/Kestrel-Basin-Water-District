@@ -69,7 +69,7 @@ function internalReference(rawValue, sourceFile) {
     !decoded ||
     decoded.startsWith('#') ||
     decoded.startsWith('//') ||
-    /^(?:https?:|mailto:|tel:|data:|blob:)/i.test(decoded)
+    /^(?:https?:|mailto:|tel:|sms:|data:|blob:)/i.test(decoded)
   ) {
     return null;
   }

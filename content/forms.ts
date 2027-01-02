@@ -1,6 +1,9 @@
 import type { Form } from './types';
+import sizes from './document-sizes.json' with { type: 'json' };
 
-const form = (id: string, title: string, titleEs: string, category: string, categoryEs: string, revised: string, _size = '3 KB', format: 'PDF' | 'XLSX' = 'PDF'): Form => ({ id, title: { en: title, es: titleEs }, category: { en: category, es: categoryEs }, format, size: '3 KB', revised, description: formDescriptions[id] ?? { en: `Use this form for ${title.toLowerCase()}.`, es: `Use este formulario para ${titleEs.toLowerCase()}.` } });
+const sizeOf: Record<string, string> = sizes;
+
+const form = (id: string, title: string, titleEs: string, category: string, categoryEs: string, revised: string): Form => ({ id, title: { en: title, es: titleEs }, category: { en: category, es: categoryEs }, format: 'PDF', size: sizeOf[`forms/${id}.pdf`] ?? '50 KB', revised, description: formDescriptions[id] ?? { en: `Use this form for ${title.toLowerCase()}.`, es: `Use este formulario para ${titleEs.toLowerCase()}.` } });
 
 const formDescriptions: Record<string, Form['description']> = {
   'F-101': { en: 'Open a new residential or business water account; include identification and proof of occupancy.', es: 'Abra una cuenta nueva de agua residencial o comercial; incluya identificación y comprobante de ocupación.' },
@@ -32,30 +35,30 @@ const formDescriptions: Record<string, Form['description']> = {
 };
 
 export const forms: Form[] = [
-  form('F-101', 'Application for water service', 'Solicitud de servicio de agua', 'Customer account', 'Cuenta del cliente', '2026-01-12', '322 KB'),
-  form('F-102', 'Request to stop service', 'Solicitud para suspender servicio', 'Customer account', 'Cuenta del cliente', '2025-10-04', '181 KB'),
-  form('F-103', 'Authorized user designation', 'Designación de usuario autorizado', 'Customer account', 'Cuenta del cliente', '2025-08-21', '148 KB'),
-  form('F-104', 'Automatic payment enrollment', 'Inscripción en pago automático', 'Customer account', 'Cuenta del cliente', '2026-02-19', '212 KB'),
-  form('F-105', 'Mailing address change', 'Cambio de dirección postal', 'Customer account', 'Cuenta del cliente', '2025-06-09', '129 KB'),
-  form('F-204', 'Payment arrangement request', 'Solicitud de acuerdo de pago', 'Billing and payment', 'Facturación y pagos', '2026-03-04', '201 KB'),
-  form('F-205', 'Leak adjustment request', 'Solicitud de ajuste por fuga', 'Billing and payment', 'Facturación y pagos', '2026-01-30', '249 KB'),
-  form('F-206', 'Low-income assistance application', 'Solicitud de asistencia de bajos ingresos', 'Billing and payment', 'Facturación y pagos', '2025-11-17', '387 KB'),
-  form('F-207', 'Returned payment review', 'Revisión de pago devuelto', 'Billing and payment', 'Facturación y pagos', '2025-07-28', '164 KB'),
-  form('F-306', 'Conservation rebate application', 'Solicitud de reembolso por conservación', 'Conservation', 'Conservación', '2026-04-16', '514 KB'),
-  form('F-307', 'Landscape conversion pre-approval', 'Aprobación previa de conversión de jardín', 'Conservation', 'Conservación', '2026-04-16', '476 KB'),
-  form('F-308', 'Water use variance request', 'Solicitud de variación de uso de agua', 'Conservation', 'Conservación', '2025-09-11', '231 KB'),
-  form('F-309', 'Pool fill notification', 'Notificación de llenado de piscina', 'Conservation', 'Conservación', '2025-09-11', '133 KB'),
-  form('F-401', 'Development service request', 'Solicitud de servicio para desarrollo', 'Development and permits', 'Desarrollo y permisos', '2026-02-02', '658 KB'),
-  form('F-402', 'Plan review submittal checklist', 'Lista de verificación para revisión de planos', 'Development and permits', 'Desarrollo y permisos', '2026-02-02', '421 KB'),
-  form('F-403', 'Water main encroachment permit', 'Permiso de invasión de tubería de agua', 'Development and permits', 'Desarrollo y permisos', '2025-12-14', '391 KB'),
-  form('F-404', 'Hydrant meter rental agreement', 'Contrato de alquiler de medidor de hidrante', 'Development and permits', 'Desarrollo y permisos', '2025-10-28', '267 KB'),
-  form('F-405', 'Fire flow information request', 'Solicitud de información de flujo contra incendios', 'Development and permits', 'Desarrollo y permisos', '2025-08-02', '182 KB'),
-  form('F-409', 'Backflow test report', 'Informe de prueba antirretorno', 'Water quality', 'Calidad del agua', '2026-01-01', '196 KB'),
-  form('F-410', 'Cross-connection survey', 'Encuesta de conexión cruzada', 'Water quality', 'Calidad del agua', '2025-10-12', '287 KB'),
-  form('F-411', 'Water quality concern report', 'Informe de preocupación sobre calidad del agua', 'Water quality', 'Calidad del agua', '2025-05-18', '145 KB'),
-  form('F-501', 'Public records request', 'Solicitud de registros públicos', 'District government', 'Gobierno del distrito', '2026-02-12', '203 KB'),
-  form('F-502', 'Board agenda item request', 'Solicitud de punto de agenda de la Junta', 'District government', 'Gobierno del distrito', '2025-07-07', '171 KB'),
-  form('F-503', 'Claim against the district', 'Reclamación contra el distrito', 'District government', 'Gobierno del distrito', '2025-03-14', '362 KB'),
-  form('F-601', 'Employment application', 'Solicitud de empleo', 'Employment', 'Empleo', '2026-05-01', '508 KB'),
-  form('F-602', 'Volunteer interest form', 'Formulario de interés para voluntariado', 'Employment', 'Empleo', '2025-11-20', '154 KB'),
+  form('F-101', 'Application for water service', 'Solicitud de servicio de agua', 'Customer account', 'Cuenta del cliente', '2026-01-12'),
+  form('F-102', 'Request to stop service', 'Solicitud para suspender servicio', 'Customer account', 'Cuenta del cliente', '2025-10-04'),
+  form('F-103', 'Authorized user designation', 'Designación de usuario autorizado', 'Customer account', 'Cuenta del cliente', '2025-08-21'),
+  form('F-104', 'Automatic payment enrollment', 'Inscripción en pago automático', 'Customer account', 'Cuenta del cliente', '2026-02-19'),
+  form('F-105', 'Mailing address change', 'Cambio de dirección postal', 'Customer account', 'Cuenta del cliente', '2025-06-09'),
+  form('F-204', 'Payment arrangement request', 'Solicitud de acuerdo de pago', 'Billing and payment', 'Facturación y pagos', '2026-03-04'),
+  form('F-205', 'Leak adjustment request', 'Solicitud de ajuste por fuga', 'Billing and payment', 'Facturación y pagos', '2026-01-30'),
+  form('F-206', 'Low-income assistance application', 'Solicitud de asistencia de bajos ingresos', 'Billing and payment', 'Facturación y pagos', '2025-11-17'),
+  form('F-207', 'Returned payment review', 'Revisión de pago devuelto', 'Billing and payment', 'Facturación y pagos', '2025-07-28'),
+  form('F-306', 'Conservation rebate application', 'Solicitud de reembolso por conservación', 'Conservation', 'Conservación', '2026-04-16'),
+  form('F-307', 'Landscape conversion pre-approval', 'Aprobación previa de conversión de jardín', 'Conservation', 'Conservación', '2026-04-16'),
+  form('F-308', 'Water use variance request', 'Solicitud de variación de uso de agua', 'Conservation', 'Conservación', '2025-09-11'),
+  form('F-309', 'Pool fill notification', 'Notificación de llenado de piscina', 'Conservation', 'Conservación', '2025-09-11'),
+  form('F-401', 'Development service request', 'Solicitud de servicio para desarrollo', 'Development and permits', 'Desarrollo y permisos', '2026-02-02'),
+  form('F-402', 'Plan review submittal checklist', 'Lista de verificación para revisión de planos', 'Development and permits', 'Desarrollo y permisos', '2026-02-02'),
+  form('F-403', 'Water main encroachment permit', 'Permiso de invasión de tubería de agua', 'Development and permits', 'Desarrollo y permisos', '2025-12-14'),
+  form('F-404', 'Hydrant meter rental agreement', 'Contrato de alquiler de medidor de hidrante', 'Development and permits', 'Desarrollo y permisos', '2025-10-28'),
+  form('F-405', 'Fire flow information request', 'Solicitud de información de flujo contra incendios', 'Development and permits', 'Desarrollo y permisos', '2025-08-02'),
+  form('F-409', 'Backflow test report', 'Informe de prueba antirretorno', 'Water quality', 'Calidad del agua', '2026-01-01'),
+  form('F-410', 'Cross-connection survey', 'Encuesta de conexión cruzada', 'Water quality', 'Calidad del agua', '2025-10-12'),
+  form('F-411', 'Water quality concern report', 'Informe de preocupación sobre calidad del agua', 'Water quality', 'Calidad del agua', '2025-05-18'),
+  form('F-501', 'Public records request', 'Solicitud de registros públicos', 'District government', 'Gobierno del distrito', '2026-02-12'),
+  form('F-502', 'Board agenda item request', 'Solicitud de punto de agenda de la Junta', 'District government', 'Gobierno del distrito', '2025-07-07'),
+  form('F-503', 'Claim against the district', 'Reclamación contra el distrito', 'District government', 'Gobierno del distrito', '2025-03-14'),
+  form('F-601', 'Employment application', 'Solicitud de empleo', 'Employment', 'Empleo', '2026-05-01'),
+  form('F-602', 'Volunteer interest form', 'Formulario de interés para voluntariado', 'Employment', 'Empleo', '2025-11-20'),
 ];

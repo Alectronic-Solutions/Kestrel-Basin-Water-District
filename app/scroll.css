@@ -1,0 +1,16 @@
+/* A public agency stays plain: the bar, and nothing on top.
+   Made by demo-site-tools/scroll.py: edit that and rerun. The bar is the browser's own, so dragging and keys still work. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 14px; height: 14px; }
+  :is(html, body)::-webkit-scrollbar-track { background: #e3edf2; }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 72px; border: 3px solid #0000; border-radius: 3px; background: #12394a; background-clip: padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 2px; background: #1b6fa0; background-clip: padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #0000; }
+  ::-webkit-scrollbar-thumb { border: 3px solid #0000; border-radius: 99px; background: #5f7d8a padding-box; }
+  /* Firefox has its own two settings. In Chrome they would win over the rules above. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: #12394a #e3edf2; }
+    body * { scrollbar-color: #5f7d8a #0000; scrollbar-width: thin; }
+  }
+}
